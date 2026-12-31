@@ -1,0 +1,1465 @@
+{
+  "version": "2.6.2",
+  "summary": {
+    "title": "Library Management System Threat Model",
+    "owner": "",
+    "description": "A library system where students/members search the catalog, log in, borrow and return books, and librarians manage inventory and member records. It handles user credentials, session/borrow records, and catalog data over a network",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Library System DFD",
+        "diagramType": "STRIDE",
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "cells": [
+          {
+            "position": {
+              "x": 80,
+              "y": -260
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Student"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "9c303e71-56ec-4089-9c3d-a375f77a9c81"
+                },
+                {
+                  "group": "right",
+                  "id": "0918f787-17ff-44b4-9df5-d10a36e76282"
+                },
+                {
+                  "group": "bottom",
+                  "id": "7722c8fe-cdbd-4d36-97ab-6e6ea468027e"
+                },
+                {
+                  "group": "left",
+                  "id": "d494075e-2e94-4ea1-8d9c-f1a542093bb1"
+                }
+              ]
+            },
+            "id": "34186331-9428-4653-9d7f-1d02405483a0",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Student",
+              "description": "Student user who searches the catalogue and reserves books; assumed to sign in before reserving.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "providesAuthentication": false,
+              "threats": [
+                {
+                  "id": "abc933c4-93db-4294-badb-a9aaf636e0bd",
+                  "title": "student account spoofing",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "An attacker impersonates a student login or hijacks a session to submit reservations. \nImpact: Unauthorized book reservations under another student's account.",
+                  "mitigation": "Require student sign-in, secure session tokens, and HTTPS.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 1,
+                "repudiation": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 70,
+              "y": -70
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Librarian"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "9c303e71-56ec-4089-9c3d-a375f77a9c81"
+                },
+                {
+                  "group": "right",
+                  "id": "0918f787-17ff-44b4-9df5-d10a36e76282"
+                },
+                {
+                  "group": "bottom",
+                  "id": "7722c8fe-cdbd-4d36-97ab-6e6ea468027e"
+                },
+                {
+                  "group": "left",
+                  "id": "d494075e-2e94-4ea1-8d9c-f1a542093bb1"
+                }
+              ]
+            },
+            "id": "886e8e1a-d374-4428-bc46-b68306d09db1",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Librarian",
+              "description": "Library staff member who marks books as collected or returned; assumed to use an authenticated staff account.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 360,
+              "y": -80
+            },
+            "size": {
+              "width": 80,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Staff \nInterface"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "34812234-121e-4b9c-bf38-8541d01dd1c9"
+                },
+                {
+                  "group": "right",
+                  "id": "7339628d-fc9d-4b91-9df8-36e2ea3eb03a"
+                },
+                {
+                  "group": "bottom",
+                  "id": "0109e532-bd4f-4cae-8511-24e353263251"
+                },
+                {
+                  "group": "left",
+                  "id": "4ba79ac8-e9a2-4143-bc11-b62fcd7e42cb"
+                }
+              ]
+            },
+            "id": "c368c75f-7cd3-43f2-bf1b-24c92c3cffee",
+            "zIndex": 4,
+            "data": {
+              "type": "tm.Process",
+              "name": "Staff \nInterface",
+              "description": "Staff interface for marking books collected or returned; assumed restricted to authorized librarians",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "37dd4055-33ef-4b07-93b0-6f09e90daa9a",
+                  "title": "Missing Audit Trail for Book Status Updates",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "Librarians mark books collected or returned without recording staff ID or timestamp in an audit log. Impact: Cannot verify who changed a book's status.",
+                  "mitigation": "Keep tamper-evident audit logs recording staff identity and time for status changes.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 0,
+                "tampering": 0,
+                "repudiation": 1,
+                "informationDisclosure": 0,
+                "denialOfService": 0,
+                "elevationOfPrivilege": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 616,
+              "y": -60
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Library Database"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "02a2ad18-9929-4f80-acb5-f6ddf7a30a12"
+                },
+                {
+                  "group": "right",
+                  "id": "c4e446fc-8c9a-4e53-9bd1-48fae7bc36d1"
+                },
+                {
+                  "group": "bottom",
+                  "id": "74032f36-fa6c-456b-9754-ab3fea190649"
+                },
+                {
+                  "group": "left",
+                  "id": "2e6b8172-421d-4ef8-b0d4-e33308c2fbd8"
+                }
+              ]
+            },
+            "id": "d791b1df-3330-4da2-88d1-b1de17c8f83f",
+            "zIndex": 6,
+            "data": {
+              "type": "tm.Store",
+              "name": "Library Database",
+              "description": "Stores book catalogue, availability, and confirmed reservations; assumed authenticated and encrypted at rest.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 923,
+              "y": -260
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "External \nEmail Service"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "9c303e71-56ec-4089-9c3d-a375f77a9c81"
+                },
+                {
+                  "group": "right",
+                  "id": "0918f787-17ff-44b4-9df5-d10a36e76282"
+                },
+                {
+                  "group": "bottom",
+                  "id": "7722c8fe-cdbd-4d36-97ab-6e6ea468027e"
+                },
+                {
+                  "group": "left",
+                  "id": "d494075e-2e94-4ea1-8d9c-f1a542093bb1"
+                }
+              ]
+            },
+            "id": "b658c4be-b91d-42a0-9d6f-507e4387b397",
+            "zIndex": 7,
+            "data": {
+              "type": "tm.Actor",
+              "name": "External \nEmail Service",
+              "description": "Third-party email service outside the internal library boundary that sends reservation confirmations.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 370,
+              "y": -260
+            },
+            "size": {
+              "width": 60,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Web\nPortal"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "34812234-121e-4b9c-bf38-8541d01dd1c9"
+                },
+                {
+                  "group": "right",
+                  "id": "7339628d-fc9d-4b91-9df8-36e2ea3eb03a"
+                },
+                {
+                  "group": "bottom",
+                  "id": "0109e532-bd4f-4cae-8511-24e353263251"
+                },
+                {
+                  "group": "left",
+                  "id": "4ba79ac8-e9a2-4143-bc11-b62fcd7e42cb"
+                }
+              ]
+            },
+            "id": "7da97595-d976-4e41-9d6d-babe9c844840",
+            "zIndex": 8,
+            "data": {
+              "type": "tm.Process",
+              "name": "Web\nPortal",
+              "description": "Student web interface for searching books and submitting reservations; assumed to use HTTPS/TLS and require student login.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "243171a5-c3c9-4be0-831d-3e1cd9c94beb",
+                  "title": "Web Portal traffic Flooding",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Excessive search or reservation requests overload the web portal.\nImpact: Portal slows down or becomes unavailable to students.\n   ",
+                  "mitigation": "Apply rate limiting, request throttling, and caching.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 0,
+                "tampering": 0,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 2,
+                "elevationOfPrivilege": 0
+              }
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Search & Reserve\nRequest",
+              "description": "Student search queries and book reservation requests sent to the web portal over HTTPS.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Search & Reserve\nRequest"
+            ],
+            "id": "b42f7079-776d-4397-a4b7-09d906d5d5e8",
+            "source": {
+              "cell": "34186331-9428-4653-9d7f-1d02405483a0",
+              "port": "0918f787-17ff-44b4-9df5-d10a36e76282"
+            },
+            "target": {
+              "cell": "7da97595-d976-4e41-9d6d-babe9c844840",
+              "port": "4ba79ac8-e9a2-4143-bc11-b62fcd7e42cb"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Mark Collected/\nReturned",
+              "description": "Librarian actions to record book collection or return via the staff portal.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Mark Collected/\nReturned"
+            ],
+            "id": "b3ad36f8-d94d-41eb-aa0b-d1eff887f5ef",
+            "source": {
+              "x": 183,
+              "y": -42
+            },
+            "target": {
+              "cell": "c368c75f-7cd3-43f2-bf1b-24c92c3cffee",
+              "port": "4ba79ac8-e9a2-4143-bc11-b62fcd7e42cb"
+            },
+            "vertices": [
+              {
+                "x": 320,
+                "y": -42
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Check  Availability \n& Reservation",
+              "description": " Queries book availability and writes confirmed reservations to the database over an internal/authenticated connection.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Check  Availability \n& Reservation"
+            ],
+            "id": "b4922f31-fb2d-4a2b-80ef-d3a0e662dd11",
+            "source": {
+              "cell": "98c05824-3120-409a-83a0-0e0155957595",
+              "port": "0109e532-bd4f-4cae-8511-24e353263251"
+            },
+            "target": {
+              "cell": "d791b1df-3330-4da2-88d1-b1de17c8f83f",
+              "port": "02a2ad18-9929-4f80-acb5-f6ddf7a30a12"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              ""
+            ],
+            "id": "716a7164-1b48-4945-a69c-9b5388025b4d",
+            "source": {
+              "cell": "d791b1df-3330-4da2-88d1-b1de17c8f83f",
+              "port": "02a2ad18-9929-4f80-acb5-f6ddf7a30a12"
+            },
+            "target": {
+              "cell": "98c05824-3120-409a-83a0-0e0155957595",
+              "port": "0109e532-bd4f-4cae-8511-24e353263251"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Confirmation Email",
+              "description": "Delivers the reservation confirmation email from the external email provider to the student.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Confirmation Email"
+            ],
+            "id": "e73d5165-df59-474b-a508-575d391ee0a5",
+            "source": {
+              "cell": "b658c4be-b91d-42a0-9d6f-507e4387b397",
+              "port": "9c303e71-56ec-4089-9c3d-a375f77a9c81"
+            },
+            "target": {
+              "cell": "34186331-9428-4653-9d7f-1d02405483a0",
+              "port": "9c303e71-56ec-4089-9c3d-a375f77a9c81"
+            },
+            "vertices": [
+              {
+                "x": 910,
+                "y": -350
+              }
+            ]
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "Internal /External\nTrust Boundary",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [],
+              "containedElements": []
+            },
+            "labels": [
+              "Internal /External\nTrust Boundary"
+            ],
+            "id": "159369c0-c27d-4a4d-8224-197d39f93351",
+            "source": {
+              "x": 280,
+              "y": -350
+            },
+            "target": {
+              "x": 280,
+              "y": 20
+            },
+            "vertices": [
+              {
+                "x": 280,
+                "y": -130
+              }
+            ]
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "Third-Party\nTrust Boundary",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [],
+              "containedElements": []
+            },
+            "labels": [
+              "Third-Party\nTrust Boundary"
+            ],
+            "id": "27b51944-0d73-435c-be44-96cd6fd81744",
+            "source": {
+              "x": 810,
+              "y": -360
+            },
+            "target": {
+              "x": 810,
+              "y": 0
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Reserve Request",
+              "description": "Authenticated student book reservation and availability requests forwarded by the web portal to the backend service",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "0b13a41e-2fa1-4597-a541-0402589e0229",
+                  "title": "Reservation request tampering",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": " Reservation parameters or book IDs are modified in transit or before validation.\n Impact: Wrong book reserved or availability state corrupted.",
+                  "mitigation": "Validate inputs on the server and enforce TLS in transit.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "Reserve Request"
+            ],
+            "id": "defcb02b-3dac-43f3-8b83-7025cf69876e",
+            "source": {
+              "cell": "7da97595-d976-4e41-9d6d-babe9c844840",
+              "port": "7339628d-fc9d-4b91-9df8-36e2ea3eb03a"
+            },
+            "target": {
+              "cell": "98c05824-3120-409a-83a0-0e0155957595",
+              "port": "4ba79ac8-e9a2-4143-bc11-b62fcd7e42cb"
+            },
+            "vertices": [],
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead"
+              ],
+              "name": null
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Update Status",
+              "description": "Updates book collection and return status in the library database",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Update Status"
+            ],
+            "id": "5698a2c6-4f65-46ac-b439-2f628c0055a6",
+            "source": {
+              "cell": "c368c75f-7cd3-43f2-bf1b-24c92c3cffee",
+              "port": "7339628d-fc9d-4b91-9df8-36e2ea3eb03a"
+            },
+            "target": {
+              "cell": "d791b1df-3330-4da2-88d1-b1de17c8f83f",
+              "port": "2e6b8172-421d-4ef8-b0d4-e33308c2fbd8"
+            },
+            "vertices": [
+              {
+                "x": 520,
+                "y": -40
+              },
+              {
+                "x": 570,
+                "y": -30
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Send Confirmation",
+              "description": " Sends reservation confirmation details across the external boundary to the email service over TLS.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "ada2a5da-d946-42ef-afcb-42c9bf8eb389",
+                  "title": "Exposure of Student Email and Reservation Details",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Student email addresses or reservation details are exposed over an unencrypted channel. \nImpact: Leakage of student contact info and borrowing activity.",
+                  "mitigation": "Use TLS/HTTPS for external communication and limit sensitive details in confirmation emails.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 0,
+                "informationDisclosure": 1,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "Send Confirmation"
+            ],
+            "id": "6485003b-3691-4287-93ba-f3eb9b2c10e2",
+            "source": {
+              "x": 716,
+              "y": -232
+            },
+            "target": {
+              "cell": "b658c4be-b91d-42a0-9d6f-507e4387b397",
+              "port": "d494075e-2e94-4ea1-8d9c-f1a542093bb1"
+            },
+            "vertices": [
+              {
+                "x": 850,
+                "y": -232
+              }
+            ]
+          },
+          {
+            "position": {
+              "x": 636,
+              "y": -265
+            },
+            "size": {
+              "width": 80,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Reservation \nService"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "34812234-121e-4b9c-bf38-8541d01dd1c9"
+                },
+                {
+                  "group": "right",
+                  "id": "7339628d-fc9d-4b91-9df8-36e2ea3eb03a"
+                },
+                {
+                  "group": "bottom",
+                  "id": "0109e532-bd4f-4cae-8511-24e353263251"
+                },
+                {
+                  "group": "left",
+                  "id": "4ba79ac8-e9a2-4143-bc11-b62fcd7e42cb"
+                }
+              ]
+            },
+            "id": "98c05824-3120-409a-83a0-0e0155957595",
+            "zIndex": 11,
+            "data": {
+              "type": "tm.Process",
+              "name": "Reservation \nService",
+              "description": "Backend service that checks book availability in the database, saves reservations, and triggers confirmation emails.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "792891b6-89b7-41c7-b3e0-e0b72e08a044",
+                  "title": "Elevation of Privilege :Unauthorized Staff Status Update",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "An unprivileged user or student invokes staff status-update logic to mark books collected or returned. Impact: Unauthorized modifications to book collection and return status.\n   \n",
+                  "mitigation": "Enforce role-based access control (RBAC) and verify librarian permissions before updating book status.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 0,
+                "tampering": 0,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0,
+                "elevationOfPrivilege": 1
+              }
+            },
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove"
+              ],
+              "name": null
+            }
+          }
+        ],
+        "description": "Data flow diagram of book search, borrowing/returns, authentication, and library database"
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "",
+    "threatTop": 8
+  }
+}
